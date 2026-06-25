@@ -189,6 +189,106 @@
   .month-bal-item .mbi-val{font-size:15px;font-weight:500}
   .month-bal-item .mbi-detail{font-size:11px;color:var(--tx-t);margin-top:3px}
 
+
+  /* 투자 페이지 */
+  .top-tab.active-inv{background:var(--bg-p);color:#b45309;border:0.5px solid var(--bd-m)}
+  .inv-accent:#b45309;
+  .inv-bg:#fffbeb;
+  .inv-card{background:var(--bg-p);border:0.5px solid var(--bd);border-radius:var(--r-lg);overflow:hidden;margin-bottom:14px}
+  .inv-card table{border-collapse:collapse;width:100%;font-size:13px;min-width:680px}
+  .inv-card thead th{background:var(--bg-s);padding:9px 12px;font-size:11px;font-weight:500;color:var(--tx-t);border-bottom:0.5px solid var(--bd);text-align:left;white-space:nowrap}
+  .inv-card thead th:not(:first-child){text-align:right}
+  .inv-card tbody tr{border-bottom:0.5px solid var(--bd);transition:background .12s}
+  .inv-card tbody tr:last-child{border-bottom:none}
+  .inv-card tbody tr:hover{background:var(--bg-s)}
+  .inv-card tbody td{padding:10px 12px;font-size:13px;vertical-align:middle;text-align:right}
+  .inv-card tbody td:first-child{text-align:left;color:var(--tx-s)}
+  .inv-card tfoot td{padding:10px 12px;font-size:13px;font-weight:500;background:var(--bg-s);border-top:0.5px solid var(--bd-m);text-align:right}
+  .inv-card tfoot td:first-child{text-align:left;color:var(--tx-s)}
+  .gain{color:#16a34a;font-weight:500}
+  .loss{color:var(--danger);font-weight:500}
+  .inv-type-tag{display:inline-block;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:500;vertical-align:middle;margin-left:4px}
+  .inv-type-stock{background:#fef3c7;color:#b45309}
+  .inv-type-saving{background:#e0f2fe;color:#0369a1}
+  .inv-type-fund{background:#f0fdf4;color:#15803d}
+  .inv-type-etc{background:var(--bg-s);color:var(--tx-s)}
+  @media(prefers-color-scheme:dark){
+    .inv-type-stock{background:#422006;color:#fbbf24}
+    .inv-type-saving{background:#0c2a3d;color:#38bdf8}
+    .inv-type-fund{background:#052e16;color:#4ade80}
+  }
+  .inv-add-form{background:var(--bg-p);border:0.5px solid var(--bd);border-radius:var(--r-lg);padding:16px;margin-bottom:14px}
+  .inv-form-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:12px}
+  @media(max-width:600px){.inv-form-grid{grid-template-columns:1fr 1fr}}
+  .inv-inp-group{display:flex;flex-direction:column;gap:5px}
+  .inv-inp-group label{font-size:11px;font-weight:500;color:var(--tx-s)}
+  .inv-inp{padding:9px 12px;border:0.5px solid var(--bd-m);border-radius:var(--r-sm);font-size:13px;background:var(--bg-p);color:var(--tx-p);font-family:inherit;width:100%;outline:none;transition:border-color .15s}
+  .inv-inp:focus{border-color:#b45309}
+  .inv-inp.gain-inp{color:#16a34a}
+  .inv-inp.loss-inp{color:var(--danger)}
+  .inv-sel{padding:9px 12px;border:0.5px solid var(--bd-m);border-radius:var(--r-sm);font-size:13px;background:var(--bg-p);color:var(--tx-p);font-family:inherit;width:100%;outline:none}
+  .inv-add-btn{padding:10px 20px;background:#b45309;color:#fff;border:none;border-radius:var(--r-sm);font-size:13px;font-weight:500;cursor:pointer;font-family:inherit;transition:opacity .15s}
+  .inv-add-btn:hover{opacity:.88}
+  .inv-del-btn{background:none;border:none;color:var(--tx-t);cursor:pointer;font-size:13px;padding:2px 6px;border-radius:4px;transition:color .12s}
+  .inv-del-btn:hover{color:var(--danger)}
+  .inv-toggle{display:flex;gap:4px;margin-bottom:14px}
+  .inv-toggle-btn{padding:5px 14px;border:0.5px solid var(--bd-m);border-radius:16px;background:var(--bg-s);font-size:12px;font-weight:500;color:var(--tx-s);cursor:pointer;font-family:inherit;transition:all .15s}
+  .inv-toggle-btn.active{background:#b45309;color:#fff;border-color:#b45309}
+  .sg3-inv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+  @media(max-width:500px){.sg3-inv{grid-template-columns:1fr 1fr}}
+  .inv-big-card{border-radius:var(--r-lg);padding:20px;margin-bottom:14px}
+  .inv-big-card.profit{background:linear-gradient(135deg,#f0fdf4,#dcfce7);border:0.5px solid #86efac}
+  .inv-big-card.loss-bg{background:linear-gradient(135deg,#fff0f0,#ffe0e0);border:0.5px solid #fca5a5}
+  .inv-big-card.neutral{background:var(--bg-s);border:0.5px solid var(--bd)}
+  @media(prefers-color-scheme:dark){
+    .inv-big-card.profit{background:linear-gradient(135deg,#052e16,#064e2a);border-color:#166534}
+    .inv-big-card.loss-bg{background:linear-gradient(135deg,#3d1a1a,#401a1a);border-color:#6b2d2d}
+  }
+
+
+  /* 지출 페이지 — 새 디자인 */
+  .exp-summary-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+  @media(max-width:600px){.exp-summary-grid{grid-template-columns:1fr 1fr}}
+  .exp-tbl-outer{border:0.5px solid var(--bd);border-radius:var(--r-lg);overflow:hidden;margin-bottom:14px;background:var(--bg-p)}
+  .exp-main-tbl{width:100%;border-collapse:collapse;font-size:11px;table-layout:fixed}
+  .exp-main-tbl thead th{background:var(--bg-s);padding:7px 3px;text-align:right;font-weight:500;font-size:10px;color:var(--tx-t);border-bottom:0.5px solid var(--bd);white-space:nowrap;overflow:hidden}
+  .exp-th-left{text-align:left!important;padding-left:8px!important;white-space:nowrap}
+  .exp-main-tbl tbody tr{border-bottom:0.5px solid var(--bd);transition:background .12s}
+  .exp-main-tbl tbody tr:last-child{border-bottom:none}
+  .exp-main-tbl tbody tr:hover{background:var(--bg-s)}
+  .exp-main-tbl tbody td{padding:6px 3px;text-align:right;vertical-align:middle;font-size:11px;overflow:hidden}
+  .exp-main-tbl tbody td.exp-td-left{text-align:left;padding-left:8px;font-weight:500;color:var(--tx-p);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .exp-main-tbl tfoot td{padding:7px 3px;text-align:right;font-weight:600;font-size:10px;background:var(--bg-s);border-top:0.5px solid var(--bd-m);color:var(--danger)}
+  .exp-main-tbl tfoot td.exp-td-left{text-align:left;padding-left:8px;color:var(--tx-s);font-weight:500}
+  .exp-badge{display:inline-block;font-size:9px;padding:1px 5px;border-radius:8px;font-weight:500;white-space:nowrap}
+  .eb-주거{background:#e6f1fb;color:#0c447c}.eb-통신{background:#eaf3de;color:#27500a}
+  .eb-보험{background:#faeeda;color:#633806}.eb-교육{background:#eeedfe;color:#3c3489}
+  .eb-구독{background:#e1f5ee;color:#085041}.eb-교통{background:#faece7;color:#712b13}
+  .eb-기타{background:#f1efe8;color:#444441}
+  @media(prefers-color-scheme:dark){
+    .eb-주거{background:#042c53;color:#b5d4f4}.eb-통신{background:#173404;color:#c0dd97}
+    .eb-보험{background:#412402;color:#fac775}.eb-교육{background:#26215c;color:#cecbf6}
+    .eb-구독{background:#04342c;color:#9fe1cb}.eb-교통{background:#4a1b0c;color:#f5c4b3}
+    .eb-기타{background:#2c2c2a;color:#d3d1c7}
+  }
+  .exp-vtag{font-size:10px;color:var(--acc);background:rgba(49,130,246,0.1);padding:1px 5px;border-radius:4px;margin-left:4px}
+  .exp-cell-span{cursor:pointer;border-radius:4px;padding:1px 2px;display:block;width:100%;text-align:right;transition:background .1s;font-variant-numeric:tabular-nums;font-size:11px}
+  .exp-cell-span:hover{background:rgba(49,130,246,0.1)}
+  .exp-cell-inp{width:78px;font-size:12px;text-align:right;padding:2px 5px;border:0.5px solid var(--acc);border-radius:4px;background:var(--bg-p);color:var(--tx-p);font-family:inherit;outline:none}
+  .exp-name-span{cursor:pointer;padding:2px 4px;border-radius:4px;transition:background .1s;display:inline-block;white-space:nowrap}
+  .exp-name-span:hover{background:rgba(49,130,246,0.1)}
+  .exp-name-inp{font-size:13px;padding:2px 5px;border:0.5px solid var(--acc);border-radius:4px;background:var(--bg-p);color:var(--tx-p);font-family:inherit;width:108px;outline:none}
+  .exp-act-btns{display:flex;gap:4px;justify-content:flex-end}
+  .exp-icon-btn{background:none;border:none;cursor:pointer;color:var(--tx-t);padding:2px 3px;border-radius:4px;font-size:11px;line-height:1;transition:all .1s}
+  .exp-icon-btn:hover{color:var(--danger);background:rgba(229,62,62,0.1)}
+  .exp-icon-btn.edit-btn:hover{color:var(--acc);background:rgba(49,130,246,0.1)}
+  .exp-add-form{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--bg-s);border-radius:var(--r-lg);padding:14px 16px;border:0.5px solid var(--bd);margin-bottom:8px}
+  .exp-form-inp{font-size:13px;padding:7px 10px;border:0.5px solid var(--bd-m);border-radius:var(--r-sm);background:var(--bg-p);color:var(--tx-p);font-family:inherit;outline:none}
+  .exp-form-inp:focus{border-color:var(--acc)}
+  .exp-form-sel{font-size:13px;padding:7px 10px;border:0.5px solid var(--bd-m);border-radius:var(--r-sm);background:var(--bg-p);color:var(--tx-p);font-family:inherit;width:90px;outline:none}
+  .exp-add-btn{padding:8px 16px;font-size:13px;font-weight:500;cursor:pointer;background:var(--danger);color:#fff;border:none;border-radius:var(--r-sm);font-family:inherit;transition:opacity .1s}
+  .exp-add-btn:hover{opacity:.88}
+
 </style>
 </head>
 <body>
@@ -202,12 +302,13 @@
     <button onclick="exportData()" style="padding:6px 14px;border:0.5px solid var(--bd-m);border-radius:20px;background:var(--bg-s);font-size:12px;font-weight:500;color:var(--tx-s);cursor:pointer;font-family:inherit;transition:all .15s" onmouseover="this.style.color='var(--acc)'" onmouseout="this.style.color='var(--tx-s)'">📤 백업 저장</button>
     <label style="padding:6px 14px;border:0.5px solid var(--bd-m);border-radius:20px;background:var(--bg-s);font-size:12px;font-weight:500;color:var(--tx-s);cursor:pointer;font-family:inherit;transition:all .15s" onmouseover="this.style.color='var(--acc)'" onmouseout="this.style.color='var(--tx-s)'">📥 백업 불러오기<input type="file" accept=".json" style="display:none" onchange="importData(event)"></label>
   </div>
-  <div class="top-tab-bar" style="max-width:580px">
+  <div class="top-tab-bar" style="max-width:700px">
     <button class="top-tab active-me" id="topMe" onclick="switchPerson('me')">내 급여</button>
     <button class="top-tab" id="topH" onclick="switchPerson('h')">남편 수입</button>
     <button class="top-tab" id="topComb" onclick="switchPerson('comb')">합계</button>
     <button class="top-tab" id="topExp" onclick="switchPerson('exp')">지출</button>
     <button class="top-tab" id="topBal" onclick="switchPerson('bal')">잔액</button>
+    <button class="top-tab" id="topInv" onclick="switchPerson('inv')">투자</button>
   </div>
 
   <!-- ══════ 내 급여 ══════ -->
@@ -300,7 +401,7 @@
 
   <!-- ══════ 합계 ══════ -->
   <div id="section-comb" class="section">
-    <div class="sg3" id="combSummary"></div>
+    <div class="sg4" id="combSummary"></div>
 
     <div class="chart-card">
       <div class="stitle" id="combChartTitle">연도별 합산 수입</div>
@@ -314,7 +415,9 @@
           <th>연도</th>
           <th><span class="me-dot"></span>내 실수령액</th>
           <th><span class="h-dot"></span>남편 수입</th>
-          <th><span class="comb-dot"></span>합산</th>
+          <th><span class="comb-dot"></span>수입 합산</th>
+          <th style="color:#16a34a">📈 투자 손익</th>
+          <th>총합</th>
         </tr></thead>
         <tbody id="combTbody"></tbody>
         <tfoot id="combTfoot"></tfoot>
@@ -333,7 +436,9 @@
           <th>월</th>
           <th><span class="me-dot"></span>내 실수령액</th>
           <th><span class="h-dot"></span>남편 수입</th>
-          <th><span class="comb-dot"></span>월 합산</th>
+          <th><span class="comb-dot"></span>수입 합산</th>
+          <th style="color:#16a34a">📈 투자 손익</th>
+          <th>총합</th>
         </tr></thead>
         <tbody id="combMonthTbody"></tbody>
         <tfoot id="combMonthTfoot"></tfoot>
@@ -344,24 +449,56 @@
 
   <!-- ══════ 지출 ══════ -->
   <div id="section-exp" class="section">
-    <div class="year-bar" id="expYearBar"></div>
-    <div class="sg2" id="expSummary"></div>
-    <div class="chart-card">
-      <div class="stitle" id="expChartTitle">월별 지출</div>
-      <div class="cw"><canvas id="expChart"></canvas></div>
-    </div>
-    <p class="tip">✎ 지출 셀을 클릭하면 바로 입력할 수 있어요. 월별로 총 지출액을 입력해 주세요.</p>
-    <div class="exp-yr-card">
-      <table>
-        <thead><tr>
-          <th>월</th>
-          <th>지출액</th>
-          <th>메모</th>
-        </tr></thead>
+
+    <!-- 요약 -->
+    <div class="exp-summary-grid" id="expSummaryCards"></div>
+
+    <!-- 테이블 -->
+    <div class="exp-tbl-outer">
+      <table class="exp-main-tbl">
+        <colgroup>
+          <col style="width:11%"><col style="width:5%">
+          <col style="width:5.5%"><col style="width:5.5%"><col style="width:5.5%"><col style="width:5.5%">
+          <col style="width:5.5%"><col style="width:5.5%"><col style="width:5.5%"><col style="width:5.5%">
+          <col style="width:5.5%"><col style="width:5.5%"><col style="width:5.5%"><col style="width:5.5%">
+          <col style="width:7%"><col style="width:4%">
+        </colgroup>
+        <thead>
+          <tr>
+            <th class="exp-th-left">항목</th><th class="exp-th-left">분류</th>
+            <th>1월</th><th>2월</th><th>3월</th><th>4월</th><th>5월</th><th>6월</th>
+            <th>7월</th><th>8월</th><th>9월</th><th>10월</th><th>11월</th><th>12월</th>
+            <th>연 합계</th><th>관리</th>
+          </tr>
+        </thead>
         <tbody id="expTbody"></tbody>
         <tfoot id="expTfoot"></tfoot>
       </table>
     </div>
+
+    <!-- 추가 폼 -->
+    <div class="stitle" style="margin-bottom:8px">새 항목 추가</div>
+    <div class="exp-add-form">
+      <input type="text" id="expInpName" placeholder="항목 이름" class="exp-form-inp" style="width:130px">
+      <select id="expInpCat" class="exp-form-sel">
+        <option value="주거">주거</option>
+        <option value="통신">통신</option>
+        <option value="보험">보험</option>
+        <option value="교육">교육</option>
+        <option value="구독">구독</option>
+        <option value="교통">교통</option>
+        <option value="기타">기타</option>
+      </select>
+      <input type="number" id="expInpAmt" placeholder="기본 월 금액 (원)" class="exp-form-inp" style="width:150px" step="1000">
+      <label style="display:flex;align-items:center;gap:5px;cursor:pointer;font-size:12px;color:var(--tx-s)">
+        <input type="checkbox" id="expInpVar"> 월별 상이
+      </label>
+      <button class="exp-add-btn" onclick="expAddItem()">+ 추가</button>
+    </div>
+    <p class="hint" style="margin-top:8px">* 각 연도 탭은 독립 관리됩니다. 셀 클릭으로 금액 수정, 항목명 클릭으로 이름 수정 가능해요.</p>
+
+    <!-- 연도 선택 -->
+    <div class="year-bar" id="expYearBar" style="margin-top:16px"></div>
   </div>
 
   <!-- ══════ 잔액 ══════ -->
@@ -398,6 +535,92 @@
         </tr></thead>
         <tbody id="balYrTbody"></tbody>
         <tfoot id="balYrTfoot"></tfoot>
+      </table>
+    </div>
+  </div>
+
+
+  <!-- ══════ 투자/적금 ══════ -->
+  <div id="section-inv" class="section">
+
+    <!-- 연도 선택 -->
+    <div class="year-bar" id="invYearBar"></div>
+
+    <!-- 요약 big card -->
+    <div id="invBigCard" style="margin-bottom:14px"></div>
+
+    <!-- 요약 3개 -->
+    <div class="sg3-inv" id="invSummary"></div>
+
+    <!-- 차트 -->
+    <div class="chart-card">
+      <div class="stitle" id="invChartTitle">월별 투자 손익</div>
+      <div class="cw"><canvas id="invChart"></canvas></div>
+    </div>
+
+    <!-- 추가 폼 -->
+    <div class="inv-add-form">
+      <div class="stitle" style="color:#b45309;margin-bottom:12px">항목 추가</div>
+      <div class="inv-form-grid">
+        <div class="inv-inp-group">
+          <label>날짜</label>
+          <input type="date" id="invDate" class="inv-inp">
+        </div>
+        <div class="inv-inp-group">
+          <label>종목/이름</label>
+          <input type="text" id="invName" class="inv-inp" placeholder="삼성전자, 청약저축 등">
+        </div>
+        <div class="inv-inp-group">
+          <label>유형</label>
+          <select id="invType" class="inv-sel">
+            <option value="stock">📈 주식</option>
+            <option value="saving">🏦 적금/예금</option>
+            <option value="fund">💼 펀드/ETF</option>
+            <option value="etc">📦 기타</option>
+          </select>
+        </div>
+        <div class="inv-inp-group">
+          <label>원금</label>
+          <input type="number" id="invPrincipal" class="inv-inp" placeholder="0" step="10000">
+        </div>
+        <div class="inv-inp-group">
+          <label>수익/손실 (+ -)</label>
+          <input type="number" id="invGainLoss" class="inv-inp" placeholder="+100,000 또는 -50,000" step="1000">
+        </div>
+        <div class="inv-inp-group">
+          <label>메모</label>
+          <input type="text" id="invMemo" class="inv-inp" placeholder="선택 입력">
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <button class="inv-add-btn" onclick="invAdd()">+ 추가</button>
+        <span id="invAddHint" style="font-size:12px;color:var(--tx-t)"></span>
+      </div>
+    </div>
+
+    <!-- 필터 -->
+    <div class="inv-toggle" id="invTypeFilter">
+      <button class="inv-toggle-btn active" onclick="invFilter('all')">전체</button>
+      <button class="inv-toggle-btn" onclick="invFilter('stock')">📈 주식</button>
+      <button class="inv-toggle-btn" onclick="invFilter('saving')">🏦 적금/예금</button>
+      <button class="inv-toggle-btn" onclick="invFilter('fund')">💼 펀드/ETF</button>
+      <button class="inv-toggle-btn" onclick="invFilter('etc')">📦 기타</button>
+    </div>
+
+    <!-- 항목 테이블 -->
+    <div class="inv-card">
+      <table>
+        <thead><tr>
+          <th>날짜</th>
+          <th>종목/이름</th>
+          <th>원금</th>
+          <th>수익/손실</th>
+          <th>수익률</th>
+          <th>메모</th>
+          <th></th>
+        </tr></thead>
+        <tbody id="invTbody"></tbody>
+        <tfoot id="invTfoot"></tfoot>
       </table>
     </div>
   </div>
@@ -729,7 +952,7 @@ let combYearSel=2025;
 let combCi=null, combMoCi=null;
 
 function switchPerson(p){
-  ['me','h','comb','exp','bal'].forEach(s=>{
+  ['me','h','comb','exp','bal','inv'].forEach(s=>{
     document.getElementById('section-'+s).classList.toggle('active',p===s);
   });
   document.getElementById('topMe').className='top-tab'+(p==='me'?' active-me':'');
@@ -737,9 +960,13 @@ function switchPerson(p){
   document.getElementById('topComb').className='top-tab'+(p==='comb'?' active-comb':'');
   document.getElementById('topExp').className='top-tab'+(p==='exp'?' active-exp':'');
   document.getElementById('topBal').className='top-tab'+(p==='bal'?' active-bal':'');
+  document.getElementById('topInv').className='top-tab'+(p==='inv'?' active-inv':'');
   if(p==='comb') renderComb();
   if(p==='exp') renderExp();
   if(p==='bal') renderBal();
+  if(p==='inv') renderInv();
+  // 지출 탭일 때만 컨테이너 넓게
+  document.querySelector('.container').style.maxWidth = p==='exp' ? '1400px' : '1100px';
 }
 
 function myYearNet(y){
@@ -759,20 +986,35 @@ function renderCombYearBar(){
 }
 function combSelectYear(y){combYearSel=y;renderCombYearBar();renderCombMonth();}
 
+
+/* 투자 손익 헬퍼 */
+function iMonthGL(y,m){
+  if(!ISTORE[y]) return 0;
+  return ISTORE[y].filter(e=>new Date(e.date).getMonth()===m)
+                  .reduce((a,e)=>a+(e.gainLoss||0),0);
+}
+function iYearGL(y){
+  if(!ISTORE[y]) return 0;
+  return ISTORE[y].reduce((a,e)=>a+(e.gainLoss||0),0);
+}
+
 function renderComb(){
   // 요약 카드
   const totalMe=YEARS.reduce((a,y)=>a+myYearNet(y),0);
   const totalH=YEARS.reduce((a,y)=>a+hYearTotal(y),0);
+  const totalInv=YEARS.reduce((a,y)=>a+iYearGL(y),0);
   document.getElementById('combSummary').innerHTML=`
-    <div class="metric"><div class="ml"><span class="me-dot"></span>내 총 실수령액 합계</div><div class="mv" style="color:var(--acc)">${fmt(totalMe)}</div></div>
-    <div class="metric"><div class="ml"><span class="h-dot"></span>남편 총 수입 합계</div><div class="mv" style="color:var(--h)">${fmt(totalH)}</div></div>
-    <div class="metric"><div class="ml"><span class="comb-dot"></span>전체 합산</div><div class="mv">${fmt(totalMe+totalH)}</div></div>
+    <div class="metric"><div class="ml"><span class="me-dot"></span>내 총 실수령액</div><div class="mv" style="color:var(--acc)">${fmt(totalMe)}</div></div>
+    <div class="metric"><div class="ml"><span class="h-dot"></span>남편 총 수입</div><div class="mv" style="color:var(--h)">${fmt(totalH)}</div></div>
+    <div class="metric"><div class="ml">📈 투자 손익 합계</div><div class="mv" style="color:${totalInv>=0?'#16a34a':'var(--danger)'}">${totalInv>=0?'+':''}${fmt(totalInv)}</div></div>
+    <div class="metric"><div class="ml"><span class="comb-dot"></span>전체 합산</div><div class="mv">${fmt(totalMe+totalH+totalInv)}</div></div>
   `;
 
   // 연도별 차트
   const yearsWithData=YEARS.filter(y=>myYearNet(y)>0||hYearTotal(y)>0);
   const meNets=YEARS.map(y=>myYearNet(y));
   const hNets=YEARS.map(y=>hYearTotal(y));
+  const invNets=YEARS.map(y=>iYearGL(y));
   document.getElementById('combChartTitle').textContent='연도별 합산 수입 (2024–2030)';
   if(combCi)combCi.destroy();
   combCi=new Chart(document.getElementById('combChart'),{
@@ -782,6 +1024,7 @@ function renderComb(){
       datasets:[
         {label:'내 실수령액',data:meNets,backgroundColor:'rgba(49,130,246,0.75)',borderRadius:4,borderSkipped:false},
         {label:'남편 수입',data:hNets,backgroundColor:'rgba(124,58,237,0.75)',borderRadius:4,borderSkipped:false},
+        {label:'투자 손익',data:invNets,backgroundColor:invNets.map(v=>v>=0?'rgba(22,163,74,0.75)':'rgba(229,62,62,0.6)'),borderRadius:4,borderSkipped:false},
       ]
     },
     options:{responsive:true,maintainAspectRatio:false,
@@ -791,15 +1034,17 @@ function renderComb(){
   });
 
   // 연도별 테이블
-  let rows=''; let sumMe=0,sumH=0;
+  let rows=''; let sumMe=0,sumH=0,sumInv=0;
   YEARS.forEach(y=>{
-    const me=myYearNet(y); const h=hYearTotal(y); const tot=me+h;
-    sumMe+=me; sumH+=h;
-    const hasAny=me>0||h>0;
+    const me=myYearNet(y); const h=hYearTotal(y); const inv=iYearGL(y); const tot=me+h+inv;
+    sumMe+=me; sumH+=h; sumInv+=inv;
+    const hasAny=me>0||h>0||inv!==0;
     rows+=`<tr style="${!hasAny?'color:var(--tx-t)':''}">
       <td>${y}년</td>
       <td style="color:${me>0?'var(--acc)':'var(--tx-t)'}">${me>0?fmt(me):'—'}</td>
       <td style="color:${h>0?'var(--h)':'var(--tx-t)'}">${h>0?fmt(h):'—'}</td>
+      <td style="font-weight:500">${(me+h)>0?fmt(me+h):'—'}</td>
+      <td style="color:${inv>0?'#16a34a':inv<0?'var(--danger)':'var(--tx-t)'};font-weight:500">${inv!==0?(inv>0?'+':'')+fmt(inv):'—'}</td>
       <td style="font-weight:500">${tot>0?fmt(tot):'—'}</td>
     </tr>`;
   });
@@ -809,6 +1054,8 @@ function renderComb(){
     <td style="color:var(--acc)">${fmt(sumMe)}</td>
     <td style="color:var(--h)">${fmt(sumH)}</td>
     <td>${fmt(sumMe+sumH)}</td>
+    <td style="color:${sumInv>=0?'#16a34a':'var(--danger)'};font-weight:500">${sumInv!==0?(sumInv>0?'+':'')+fmt(sumInv):'—'}</td>
+    <td>${fmt(sumMe+sumH+sumInv)}</td>
   </tr>`;
 
   renderCombYearBar();
@@ -820,6 +1067,7 @@ function renderCombMonth(){
   document.getElementById('combMonthTitle').textContent=`${y}년 월별 합산`;
   const meArr=MONTHS.map((_,m)=>myMonthNet(y,m));
   const hArr=MONTHS.map((_,m)=>hMonthTotal(y,m));
+  const invArr=MONTHS.map((_,m)=>iMonthGL(y,m));
   if(combMoCi)combMoCi.destroy();
   combMoCi=new Chart(document.getElementById('combMonthChart'),{
     type:'bar',
@@ -828,6 +1076,7 @@ function renderCombMonth(){
       datasets:[
         {label:'내 실수령액',data:meArr,backgroundColor:'rgba(49,130,246,0.7)',borderRadius:3,borderSkipped:false},
         {label:'남편 수입',data:hArr,backgroundColor:'rgba(124,58,237,0.7)',borderRadius:3,borderSkipped:false},
+        {label:'투자 손익',data:invArr,backgroundColor:invArr.map(v=>v>=0?'rgba(22,163,74,0.7)':'rgba(229,62,62,0.6)'),borderRadius:3,borderSkipped:false},
       ]
     },
     options:{responsive:true,maintainAspectRatio:false,
@@ -836,14 +1085,16 @@ function renderCombMonth(){
       scales:{x:{grid:{display:false},ticks:{font:{size:10},color:'#aaa',autoSkip:false,maxRotation:0}},y:{display:false}}}
   });
 
-  let rows=''; let sMe=0,sH=0;
+  let rows=''; let sMe=0,sH=0,sInv=0;
   MONTHS.forEach((mo,m)=>{
-    const me=meArr[m]; const h=hArr[m]; const tot=me+h;
-    sMe+=me; sH+=h;
+    const me=meArr[m]; const h=hArr[m]; const inv=invArr[m]; const tot=me+h+inv;
+    sMe+=me; sH+=h; sInv+=inv;
     rows+=`<tr>
       <td>${mo}</td>
       <td style="color:${me>0?'var(--acc)':'var(--tx-t)'}">${me>0?fmt(me):'—'}</td>
       <td style="color:${h>0?'var(--h)':'var(--tx-t)'}">${h>0?fmt(h):'—'}</td>
+      <td style="font-weight:500">${(me+h)>0?fmt(me+h):'—'}</td>
+      <td style="color:${inv>0?'#16a34a':inv<0?'var(--danger)':'var(--tx-t)'};font-weight:500">${inv!==0?(inv>0?'+':'')+fmt(inv):'—'}</td>
       <td style="font-weight:500">${tot>0?fmt(tot):'—'}</td>
     </tr>`;
   });
@@ -853,6 +1104,8 @@ function renderCombMonth(){
     <td style="color:var(--acc)">${fmt(sMe)}</td>
     <td style="color:var(--h)">${fmt(sH)}</td>
     <td>${fmt(sMe+sH)}</td>
+    <td style="color:${sInv>=0?'#16a34a':'var(--danger)'};font-weight:500">${sInv!==0?(sInv>0?'+':'')+fmt(sInv):'—'}</td>
+    <td>${fmt(sMe+sH+sInv)}</td>
   </tr>`;
 }
 
@@ -1097,90 +1350,176 @@ H25[11][31]=230000;
 
 
 /* ════════════════════════════════
-   지출 (ESTORE[year][month0] = {amount, memo})
+   지출 — 고정지출 관리 (항목별 월별)
+   ESTORE[year] = [{id,name,cat,variable,amounts:[12]}]
 ════════════════════════════════ */
-let ESTORE={};
-let eYear=2025;
-let eCi=null;
+let ESTORE = {};
+let eYear = 2025;
+let eNextId = 100;
 
-function eInit(y){if(!ESTORE[y])ESTORE[y]=Array.from({length:12},()=>({amount:0,memo:''}));}
-function eHasAny(y){return!!(ESTORE[y]&&ESTORE[y].some(m=>m.amount>0));}
-function eMonthAmt(y,m){if(!ESTORE[y])return 0;return ESTORE[y][m].amount||0;}
-function eYearTotal(y){if(!ESTORE[y])return 0;return ESTORE[y].reduce((a,m)=>a+(m.amount||0),0);}
+const EXP_DEFAULTS = [
+  {id:1, name:'월세',            cat:'주거', variable:false, amounts:Array(12).fill(0)},
+  {id:2, name:'관리비',          cat:'주거', variable:true,  amounts:Array(12).fill(0)},
+  {id:3, name:'핸드폰 요금',     cat:'통신', variable:false, amounts:Array(12).fill(0)},
+  {id:4, name:'인터넷',          cat:'통신', variable:false, amounts:Array(12).fill(0)},
+  {id:5, name:'실손보험',        cat:'보험', variable:false, amounts:Array(12).fill(0)},
+  {id:6, name:'교통 정기권',     cat:'교통', variable:false, amounts:Array(12).fill(0)},
+  {id:7, name:'넷플릭스',        cat:'구독', variable:false, amounts:Array(12).fill(0)},
+];
 
+function eInit(y){
+  if(!ESTORE[y]) ESTORE[y] = EXP_DEFAULTS.map(d=>({...d, amounts:[...d.amounts]}));
+}
+function eHasAny(y){ return !!(ESTORE[y] && ESTORE[y].length>0); }
+
+function eYearTotal(y){
+  if(!ESTORE[y]) return 0;
+  return ESTORE[y].reduce((sum,r)=>sum+r.amounts.reduce((a,v)=>a+v,0),0);
+}
+function eMonthTotal(y,m){
+  if(!ESTORE[y]) return 0;
+  return ESTORE[y].reduce((sum,r)=>sum+(r.amounts[m]||0),0);
+}
+function eMonthAmt(y,m){ return eMonthTotal(y,m); }
+
+function fmtExp(n){ return n===0?'—':Math.round(n).toLocaleString('ko-KR')+'원'; }
+
+/* 연도 선택 */
 function renderExpYearBar(){
-  document.getElementById('expYearBar').innerHTML=YEARS.map(y=>{
-    let cls='yr-btn'+(y===eYear?' active has-data':'')+(eHasAny(y)&&y!==eYear?' has-data':'');
-    return`<button class="${cls}" onclick="expSelectYear(${y})">${y}년</button>`;
+  document.getElementById('expYearBar').innerHTML = YEARS.map(y=>{
+    let cls='yr-btn'+(y===eYear?' active':'')+(eHasAny(y)&&y!==eYear?' has-data':'');
+    return `<button class="${cls}" onclick="expSelectYear(${y})">${y}년</button>`;
   }).join('');
 }
-function expSelectYear(y){eYear=y;eInit(y);renderExpYearBar();renderExpTable();renderExpChart();renderExpSummary();}
+function expSelectYear(y){ eYear=y; eInit(y); renderExpYearBar(); renderExp(); }
 
-function renderExpSummary(){
+/* 요약 카드 */
+function renderExpSummaryCards(){
   eInit(eYear);
-  const tot=eYearTotal(eYear);
-  const months=ESTORE[eYear].filter(m=>m.amount>0).length;
-  document.getElementById('expSummary').innerHTML=`
-    <div class="metric"><div class="ml">${eYear}년 연간 지출</div><div class="mv" style="color:var(--danger)">${fmt(tot)}</div></div>
-    <div class="metric"><div class="ml">지출 기록 월수</div><div class="mv">${months}개월</div></div>
+  const rows=ESTORE[eYear];
+  const mt=Array(12).fill(0);
+  rows.forEach(r=>r.amounts.forEach((a,i)=>mt[i]+=a));
+  const yearly=mt.reduce((s,v)=>s+v,0);
+  const avg=Math.round(yearly/12);
+  const maxM=Math.max(...mt,0);
+  const minM=rows.length?Math.min(...mt.filter((_,i)=>mt[i]>0||true)):0;
+  document.getElementById('expSummaryCards').innerHTML=`
+    <div class="metric"><div class="ml">항목 수</div><div class="mv">${rows.length}개</div></div>
+    <div class="metric"><div class="ml">연 합계</div><div class="mv" style="color:var(--danger)">${fmtExp(yearly)}</div></div>
+    <div class="metric"><div class="ml">월 평균</div><div class="mv">${fmtExp(avg)}</div></div>
+    <div class="metric"><div class="ml">최고월</div><div class="mv" style="color:var(--danger)">${fmtExp(maxM)}</div></div>
   `;
 }
 
-function renderExpChart(){
-  eInit(eYear);
-  document.getElementById('expChartTitle').textContent=eYear+'년 월별 지출';
-  const amts=ESTORE[eYear].map(m=>m.amount||0);
-  const mx=Math.max(...amts,1);
-  if(eCi)eCi.destroy();
-  eCi=new Chart(document.getElementById('expChart'),{
-    type:'bar',
-    data:{labels:MONTHS,datasets:[{
-      data:amts,
-      backgroundColor:amts.map(v=>v>0&&v===mx?'#e53e3e':'rgba(229,62,62,0.22)'),
-      borderRadius:4,borderSkipped:false
-    }]},
-    options:{responsive:true,maintainAspectRatio:false,
-      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>fmt(c.raw)}}},
-      scales:{x:{grid:{display:false},ticks:{font:{size:10},color:'#aaa',autoSkip:false,maxRotation:0}},y:{display:false}}}
-  });
-}
-
+/* 테이블 */
 function renderExpTable(){
   eInit(eYear);
-  let rows=''; let total=0;
-  MONTHS.forEach((mo,m)=>{
-    const {amount,memo}=ESTORE[eYear][m];
-    total+=amount||0;
-    rows+=`<tr>
-      <td>${mo}</td>
-      <td><span class="exp-cell${!amount?' empty':''}" onclick="expStartEdit(this,${m},'amount')">${amount?fmtN(amount):'탭해서 입력'}</span></td>
-      <td><span class="exp-cell${!memo?' empty':''}" style="min-width:80px;text-align:left;color:var(--tx-s)" onclick="expStartEdit(this,${m},'memo')">${memo||'메모'}</span></td>
-    </tr>`;
-  });
-  document.getElementById('expTbody').innerHTML=rows;
-  document.getElementById('expTfoot').innerHTML=`<tr><td>합계</td><td style="color:var(--danger)">${fmt(total)}</td><td></td></tr>`;
-}
-
-function expStartEdit(el,m,field){
-  eInit(eYear);
-  const cur=ESTORE[eYear][m][field]||'';
-  const inp=document.createElement('input');
-  inp.className=field==='amount'?'exp-input cell-edit':'cell-edit';
-  inp.style.color=field==='amount'?'var(--danger)':'var(--tx-p)';
-  inp.type=field==='amount'?'number':'text';
-  inp.value=cur; inp.step=10000; inp.style.width=field==='amount'?'120px':'140px';
-  el.replaceWith(inp); inp.focus(); inp.select();
-  function save(){
-    if(field==='amount') ESTORE[eYear][m].amount=Math.max(0,parseInt(inp.value)||0);
-    else ESTORE[eYear][m].memo=inp.value.trim();
-    renderExp(); saveToLS();
+  const rows=ESTORE[eYear];
+  const tbody=document.getElementById('expTbody');
+  const tfoot=document.getElementById('expTfoot');
+  if(!rows.length){
+    tbody.innerHTML='<tr><td colspan="16" style="text-align:center;padding:28px;color:var(--tx-t)">항목이 없어요. 아래에서 추가해보세요.</td></tr>';
+    tfoot.innerHTML=''; return;
   }
-  inp.addEventListener('blur',save);
-  inp.addEventListener('keydown',e=>{if(e.key==='Enter')inp.blur();if(e.key==='Escape')renderExpTable();});
+  tbody.innerHTML=rows.map(r=>{
+    const total=r.amounts.reduce((s,v)=>s+v,0);
+    const vtag=r.variable?'<span class="exp-vtag">가변</span>':'';
+    const cells=r.amounts.map((a,mi)=>
+      `<td id="eCell-${r.id}-${mi}"><span class="exp-cell-span" onclick="expEditCell(${r.id},${mi})">${a?Math.round(a).toLocaleString('ko-KR'):'—'}</span></td>`
+    ).join('');
+    return `<tr>
+      <td class="exp-td-left" id="eName-${r.id}">
+        <span class="exp-name-span" onclick="expEditName(${r.id})">${r.name}</span>${vtag}
+      </td>
+      <td class="exp-td-left"><span class="exp-badge eb-${r.cat}">${r.cat}</span></td>
+      ${cells}
+      <td style="font-weight:600;color:var(--acc);font-variant-numeric:tabular-nums;font-size:11px">${fmtExp(total)}</td>
+      <td>
+        <div class="exp-act-btns">
+          <button class="exp-icon-btn edit-btn" onclick="expToggleVar(${r.id})" title="${r.variable?'고정으로':'가변으로'}">⇄</button>
+          <button class="exp-icon-btn" onclick="expDelItem(${r.id})" title="삭제">✕</button>
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+
+  const mt=Array(12).fill(0);
+  rows.forEach(r=>r.amounts.forEach((a,i)=>mt[i]+=a));
+  const grand=mt.reduce((s,v)=>s+v,0);
+  tfoot.innerHTML=`<tr>
+    <td class="exp-td-left" style="color:var(--tx-s);font-weight:500">월 합계</td><td></td>
+    ${mt.map(t=>`<td style="color:var(--danger);font-variant-numeric:tabular-nums">${t?Math.round(t).toLocaleString('ko-KR')+'원':'—'}</td>`).join('')}
+    <td style="color:var(--danger)">${fmtExp(grand)}</td><td></td>
+  </tr>`;
 }
 
+/* 셀 편집 */
+function expEditCell(id,mi){
+  eInit(eYear);
+  const row=ESTORE[eYear].find(r=>r.id===id); if(!row) return;
+  const td=document.getElementById(`eCell-${id}-${mi}`); if(!td) return;
+  td.innerHTML=`<input class="exp-cell-inp" id="eCI-${id}-${mi}" type="number" value="${row.amounts[mi]}" step="1000"
+    onblur="expCommitCell(${id},${mi})"
+    onkeydown="if(event.key==='Enter')this.blur();if(event.key==='Escape')renderExpTable();">`;
+  const inp=document.getElementById(`eCI-${id}-${mi}`);
+  if(inp){inp.focus();inp.select();}
+}
+function expCommitCell(id,mi){
+  const inp=document.getElementById(`eCI-${id}-${mi}`); if(!inp) return;
+  const val=Math.max(0,parseInt(inp.value)||0);
+  const row=ESTORE[eYear].find(r=>r.id===id);
+  if(row){ if(!row.variable) row.amounts=row.amounts.map(()=>val); else row.amounts[mi]=val; }
+  renderExp(); saveToLS();
+}
+
+/* 이름 편집 */
+function expEditName(id){
+  const row=ESTORE[eYear].find(r=>r.id===id); if(!row) return;
+  const td=document.getElementById(`eName-${id}`); if(!td) return;
+  const vtag=row.variable?'<span class="exp-vtag">가변</span>':'';
+  td.innerHTML=`<input class="exp-name-inp" id="eNI-${id}" type="text" value="${row.name}"
+    onblur="expCommitName(${id})"
+    onkeydown="if(event.key==='Enter')this.blur();if(event.key==='Escape')renderExpTable();">${vtag}`;
+  const inp=document.getElementById(`eNI-${id}`);
+  if(inp){inp.focus();inp.select();}
+}
+function expCommitName(id){
+  const inp=document.getElementById(`eNI-${id}`); if(!inp) return;
+  const val=inp.value.trim();
+  const row=ESTORE[eYear].find(r=>r.id===id);
+  if(row&&val) row.name=val;
+  renderExpTable();
+}
+
+/* 토글/삭제 */
+function expToggleVar(id){
+  const row=ESTORE[eYear].find(r=>r.id===id); if(!row) return;
+  row.variable=!row.variable; renderExpTable();
+}
+function expDelItem(id){
+  if(!confirm('이 항목을 삭제할까요?')) return;
+  ESTORE[eYear]=ESTORE[eYear].filter(r=>r.id!==id);
+  renderExp(); saveToLS();
+}
+
+/* 항목 추가 */
+function expAddItem(){
+  const name=document.getElementById('expInpName').value.trim();
+  const cat=document.getElementById('expInpCat').value;
+  const amt=Math.max(0,parseInt(document.getElementById('expInpAmt').value)||0);
+  const variable=document.getElementById('expInpVar').checked;
+  if(!name){alert('항목 이름을 입력해주세요.');return;}
+  eInit(eYear);
+  ESTORE[eYear].push({id:eNextId++, name, cat, variable, amounts:Array(12).fill(amt)});
+  document.getElementById('expInpName').value='';
+  document.getElementById('expInpAmt').value='';
+  document.getElementById('expInpVar').checked=false;
+  renderExp(); saveToLS();
+}
+
+/* 전체 렌더 */
 function renderExp(){
-  renderExpYearBar(); renderExpSummary(); renderExpChart(); renderExpTable();
+  renderExpYearBar(); renderExpSummaryCards(); renderExpTable();
 }
 
 /* ════════════════════════════════
@@ -1297,6 +1636,187 @@ function renderBal(){
   </tr>`;
 }
 
+
+/* ════════════════════════════════
+   투자/적금 (ISTORE[year] = [{date,name,type,principal,gainLoss,memo}, ...])
+════════════════════════════════ */
+let ISTORE = {};
+let iYear = 2025;
+let iFilter = 'all';
+let iCi = null;
+
+const TYPE_LABELS = {stock:'📈 주식', saving:'🏦 적금/예금', fund:'💼 펀드/ETF', etc:'📦 기타'};
+const TYPE_CLASS  = {stock:'inv-type-stock', saving:'inv-type-saving', fund:'inv-type-fund', etc:'inv-type-etc'};
+
+function iInit(y){ if(!ISTORE[y]) ISTORE[y]=[]; }
+function iHasAny(y){ return !!(ISTORE[y] && ISTORE[y].length>0); }
+
+function iYearItems(y){ iInit(y); return ISTORE[y]; }
+function iYearFiltered(y){ return iYearItems(y).filter(e=>iFilter==='all'||e.type===iFilter); }
+
+function iTotal(items, field){ return items.reduce((a,e)=>a+(e[field]||0),0); }
+
+/* 연도 선택 */
+function renderInvYearBar(){
+  document.getElementById('invYearBar').innerHTML = YEARS.map(y=>{
+    let cls = 'yr-btn' + (y===iYear?' active':'') + (iHasAny(y)&&y!==iYear?' has-data':'');
+    return `<button class="${cls}" onclick="invSelYear(${y})">${y}년</button>`;
+  }).join('');
+}
+function invSelYear(y){ iYear=y; iInit(y); renderInvYearBar(); renderInv(); }
+
+/* 필터 */
+function invFilter(f){
+  iFilter=f;
+  document.querySelectorAll('.inv-toggle-btn').forEach((b,i)=>{
+    b.classList.toggle('active', ['all','stock','saving','fund','etc'][i]===f);
+  });
+  renderInvTable(); renderInvSummary();
+}
+
+/* 추가 */
+function invAdd(){
+  const date = document.getElementById('invDate').value;
+  const name = document.getElementById('invName').value.trim();
+  const type = document.getElementById('invType').value;
+  const principal = parseInt(document.getElementById('invPrincipal').value)||0;
+  const gainLoss = parseInt(document.getElementById('invGainLoss').value)||0;
+  const memo = document.getElementById('invMemo').value.trim();
+  if(!date||!name){ alert('날짜와 종목/이름을 입력해주세요.'); return; }
+  const y = new Date(date).getFullYear();
+  if(!YEARS.includes(y)){ alert('2024~2030년 범위의 날짜를 입력해주세요.'); return; }
+  iInit(y);
+  ISTORE[y].push({date,name,type,principal,gainLoss,memo});
+  ISTORE[y].sort((a,b)=>a.date.localeCompare(b.date));
+  iYear=y;
+  // 입력 초기화
+  ['invName','invPrincipal','invGainLoss','invMemo'].forEach(id=>{
+    document.getElementById(id).value='';
+  });
+  const hint = document.getElementById('invAddHint');
+  hint.textContent = '✓ 추가됨';
+  setTimeout(()=>hint.textContent='',2000);
+  saveToLS(); renderInvYearBar(); renderInv();
+}
+
+/* 삭제 */
+function invDel(idx){
+  if(!confirm('삭제할까요?')) return;
+  ISTORE[iYear].splice(idx,1);
+  saveToLS(); renderInv();
+}
+
+/* 요약 big card */
+function renderInvBigCard(){
+  iInit(iYear);
+  const items = iYearItems(iYear);
+  const totalGL = iTotal(items,'gainLoss');
+  const totalP  = iTotal(items,'principal');
+  const rate = totalP>0 ? (totalGL/totalP*100).toFixed(1) : 0;
+  const isPos = totalGL>=0;
+  document.getElementById('invBigCard').innerHTML = `
+    <div class="inv-big-card ${totalGL>0?'profit':totalGL<0?'loss-bg':'neutral'}">
+      <div class="bal-lbl">${iYear}년 총 투자 손익</div>
+      <div class="bal-amount" style="color:${isPos?'#16a34a':'var(--danger)'}">${isPos?'+':''}${fmt(totalGL)}</div>
+      <div class="bal-sub">원금 ${fmt(totalP)} · 수익률 ${isPos?'+':''}${rate}%</div>
+    </div>
+  `;
+}
+
+/* 요약 카드 3개 */
+function renderInvSummary(){
+  iInit(iYear);
+  const items = iYearFiltered(iYear);
+  const gains = items.filter(e=>e.gainLoss>0);
+  const losses = items.filter(e=>e.gainLoss<0);
+  const totalGain = iTotal(gains,'gainLoss');
+  const totalLoss = iTotal(losses,'gainLoss');
+  document.getElementById('invSummary').innerHTML = `
+    <div class="metric"><div class="ml">총 수익</div><div class="mv gain">+${fmt(totalGain)}</div></div>
+    <div class="metric"><div class="ml">총 손실</div><div class="mv loss">${fmt(totalLoss)}</div></div>
+    <div class="metric"><div class="ml">항목 수</div><div class="mv">${items.length}건</div></div>
+  `;
+}
+
+/* 월별 차트 */
+function renderInvChart(){
+  iInit(iYear);
+  document.getElementById('invChartTitle').textContent = iYear+'년 월별 투자 손익';
+  const monthly = Array.from({length:12},()=>0);
+  iYearItems(iYear).forEach(e=>{
+    const m = new Date(e.date).getMonth();
+    monthly[m] += e.gainLoss||0;
+  });
+  if(iCi) iCi.destroy();
+  iCi = new Chart(document.getElementById('invChart'),{
+    type:'bar',
+    data:{
+      labels:MONTHS,
+      datasets:[{
+        data:monthly,
+        backgroundColor:monthly.map(v=>v>0?'rgba(22,163,74,0.6)':v<0?'rgba(229,62,62,0.5)':'rgba(180,83,9,0.15)'),
+        borderRadius:4, borderSkipped:false
+      }]
+    },
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>(c.raw>=0?'+':'')+fmt(c.raw)}}},
+      scales:{x:{grid:{display:false},ticks:{font:{size:10},color:'#aaa',autoSkip:false,maxRotation:0}},y:{display:false}}}
+  });
+}
+
+/* 항목 테이블 */
+function renderInvTable(){
+  iInit(iYear);
+  const items = iYearFiltered(iYear);
+  // 전체 인덱스로 매핑 (삭제 시 원본 배열 인덱스 필요)
+  const allItems = iYearItems(iYear);
+
+  if(!items.length){
+    document.getElementById('invTbody').innerHTML =
+      '<tr><td colspan="7" style="text-align:center;color:var(--tx-t);padding:24px">아직 기록이 없어요. 위에서 추가해보세요.</td></tr>';
+    document.getElementById('invTfoot').innerHTML = '';
+    return;
+  }
+
+  let sumP=0, sumGL=0;
+  document.getElementById('invTbody').innerHTML = items.map(e=>{
+    const origIdx = allItems.indexOf(e);
+    const gl = e.gainLoss||0;
+    const p  = e.principal||0;
+    const rate = p>0 ? (gl/p*100).toFixed(1)+'%' : '—';
+    sumP+=p; sumGL+=gl;
+    return `<tr>
+      <td style="color:var(--tx-t);font-size:12px">${e.date}</td>
+      <td style="text-align:left">
+        ${e.name}
+        <span class="inv-type-tag ${TYPE_CLASS[e.type]||TYPE_CLASS.etc}">${TYPE_LABELS[e.type]||e.type}</span>
+      </td>
+      <td>${p>0?fmtN(p)+'원':'—'}</td>
+      <td class="${gl>0?'gain':gl<0?'loss':''}">${gl!==0?(gl>0?'+':'')+fmtN(gl)+'원':'—'}</td>
+      <td class="${gl>0?'gain':gl<0?'loss':''}">${rate}</td>
+      <td style="color:var(--tx-s);text-align:left;font-size:12px">${e.memo||'—'}</td>
+      <td><button class="inv-del-btn" onclick="invDel(${origIdx})">✕</button></td>
+    </tr>`;
+  }).join('');
+
+  const totalRate = sumP>0 ? (sumGL/sumP*100).toFixed(1)+'%' : '—';
+  document.getElementById('invTfoot').innerHTML = `<tr>
+    <td colspan="2">합계</td>
+    <td>${sumP>0?fmtN(sumP)+'원':'—'}</td>
+    <td class="${sumGL>0?'gain':sumGL<0?'loss':''}">${sumGL!==0?(sumGL>0?'+':'')+fmtN(sumGL)+'원':'—'}</td>
+    <td class="${sumGL>0?'gain':sumGL<0?'loss':''}">${totalRate}</td>
+    <td colspan="2"></td>
+  </tr>`;
+}
+
+function renderInv(){
+  renderInvYearBar();
+  renderInvBigCard();
+  renderInvSummary();
+  renderInvChart();
+  renderInvTable();
+}
+
 /* ════════════════════════════════
    localStorage 자동저장 / 불러오기 / JSON 백업
 ════════════════════════════════ */
@@ -1304,7 +1824,7 @@ const LS_KEY = 'income_dashboard_v1';
 
 function saveToLS() {
   try {
-    const payload = { STORE, HSTORE, ESTORE, ts: Date.now() };
+    const payload = { STORE, HSTORE, ESTORE, ISTORE, ts: Date.now() };
     localStorage.setItem(LS_KEY, JSON.stringify(payload));
     const el = document.getElementById('saveStatus');
     if (el) { el.textContent = '저장됨 ✓ ' + new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'}); }
@@ -1334,8 +1854,16 @@ function loadFromLS() {
     }
     if (payload.ESTORE) {
       Object.keys(payload.ESTORE).forEach(y => {
-        ESTORE[y] = payload.ESTORE[y];
+        const d = payload.ESTORE[y];
+        // 새 구조(항목별 배열) 검증: 배열이고 첫 항목에 amounts 배열이 있어야 함
+        if (Array.isArray(d) && (d.length === 0 || (d[0].amounts && Array.isArray(d[0].amounts)))) {
+          ESTORE[y] = d;
+        }
+        // 구 구조({amount, memo} 형식)면 무시하고 기본값 사용
       });
+    }
+    if (payload.ISTORE) {
+      Object.keys(payload.ISTORE).forEach(y => { ISTORE[y] = payload.ISTORE[y]; });
     }
     return true;
   } catch(e) { console.warn('localStorage 불러오기 실패', e); return false; }
@@ -1368,7 +1896,15 @@ function importData(event) {
           });
         });
       }
-      if (payload.ESTORE) Object.keys(payload.ESTORE).forEach(y => { ESTORE[y] = payload.ESTORE[y]; });
+      if (payload.ESTORE) {
+        Object.keys(payload.ESTORE).forEach(y => {
+          const d = payload.ESTORE[y];
+          if (Array.isArray(d) && (d.length === 0 || (d[0].amounts && Array.isArray(d[0].amounts)))) {
+            ESTORE[y] = d;
+          }
+        });
+      }
+      if (payload.ISTORE) Object.keys(payload.ISTORE).forEach(y => { ISTORE[y] = payload.ISTORE[y]; });
       saveToLS();
       renderYearBar(); renderAll();
       renderHYearBar(); renderHAll();
@@ -1402,6 +1938,10 @@ renderHAll();
 eInit(eYear);
 renderExpYearBar();
 renderBalYearBar();
+
+iInit(iYear);
+renderInvYearBar();
+document.getElementById('invDate').value=new Date().toISOString().split('T')[0];
 </script>
 </body>
 </html>
