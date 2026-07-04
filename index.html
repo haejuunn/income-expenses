@@ -16,7 +16,7 @@
   --h:#7c3aed;--h-bg:#f3eeff;
   --r-sm:8px;--r-md:12px;--r-lg:16px;
 }
-@media(prefers-color-scheme:dark){:root{
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg-p:#1c1c1e;--bg-s:#2c2c2e;--bg-t:#242426;
   --tx-p:#f2f2f7;--tx-s:#aeaeb2;--tx-t:#636366;
   --bd:rgba(255,255,255,0.08);--bd-m:rgba(255,255,255,0.18);
@@ -24,6 +24,22 @@
   --danger:#ff6b75;--success:#34c759;--success-bg:#1a2e20;
   --h:#a78bfa;--h-bg:#2d1f4a;
 }}
+[data-theme="dark"]{
+  --bg-p:#1c1c1e;--bg-s:#2c2c2e;--bg-t:#242426;
+  --tx-p:#f2f2f7;--tx-s:#aeaeb2;--tx-t:#636366;
+  --bd:rgba(255,255,255,0.08);--bd-m:rgba(255,255,255,0.18);
+  --acc:#4e96ff;--acc-l:#1a2d4a;--acc-tx:#82bbff;
+  --danger:#ff6b75;--success:#34c759;--success-bg:#1a2e20;
+  --h:#a78bfa;--h-bg:#2d1f4a;
+}
+[data-theme="light"]{
+  --bg-p:#fff;--bg-s:#f8f9fa;--bg-t:#f2f4f6;
+  --tx-p:#191f28;--tx-s:#6b7684;--tx-t:#8b95a1;
+  --bd:rgba(0,0,0,0.08);--bd-m:rgba(0,0,0,0.18);
+  --acc:#3182f6;--acc-l:#e8f3ff;--acc-tx:#1b64da;
+  --danger:#e53e3e;--success:#0d7a43;--success-bg:#e8f8f0;
+  --h:#7c3aed;--h-bg:#f3eeff;
+}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Noto Sans KR',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg-t);color:var(--tx-p);min-height:100vh;padding:24px 16px 80px}
 .container{max-width:1100px;margin:0 auto}
@@ -53,6 +69,7 @@ h1{font-size:20px;font-weight:500;margin-bottom:4px}
 .yr-btn:hover{border-color:var(--acc);color:var(--acc)}
 .yr-btn.active{background:var(--acc);color:#fff;border-color:var(--acc)}
 .yr-btn.has-data{border-color:var(--acc);color:var(--acc)}
+.yr-btn.active.has-data{background:var(--acc);color:#fff;border-color:var(--acc)}
 /* 내 급여 연도 색상 */
 .yr-btn.year-past{background:#fff0f3;border-color:#ffd1de;color:#c2255c}
 .yr-btn.year-past.active{box-shadow:0 0 0 2px #ff8fab}
@@ -387,7 +404,8 @@ h1{font-size:20px;font-weight:500;margin-bottom:4px}
 .pf-add-btn:hover{opacity:.88}
 .pf-tbl-wrap{background:var(--bg-p);border:0.5px solid var(--bd);border-radius:16px;margin-bottom:14px}
 .pf-tbl-head-wrap{overflow:hidden;background:var(--bg-s);border-radius:16px 16px 0 0;border-bottom:1px solid var(--bd-m)}
-.pf-tbl-body-wrap{overflow:auto;max-height:68vh;border-radius:0 0 16px 16px}
+.pf-tbl-body-wrap{overflow:auto;max-height:62vh;border-radius:0}
+.pf-tbl-foot-wrap{overflow:hidden;background:var(--bg-s);border-radius:0 0 16px 16px;border-top:1px solid var(--bd-m)}
 .pf-tbl{width:100%;border-collapse:collapse;font-size:12px;min-width:500px}
 .pf-tbl thead th{background:var(--bg-s);padding:8px 12px;font-size:11px;font-weight:500;color:var(--tx-t);text-align:right;white-space:nowrap}
 .pf-tbl thead th.pf-th-left{text-align:left}
@@ -427,10 +445,82 @@ h1{font-size:20px;font-weight:500;margin-bottom:4px}
   .pf-tag-deposit{background:#052e16;color:#4ade80}.pf-tag-fund{background:#2e1065;color:#c4b5fd}
   .pf-tag-crypto{background:#3b0764;color:#e879f9}
 }
-.pf-summary-bar{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.pf-summary-bar{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:stretch}
+.pf-sum-card{flex:1;min-width:130px}
+  .pf-summary-bar{gap:10px}
 .pf-sum-card{background:var(--bg-p);border:0.5px solid var(--bd);border-radius:var(--r-md);padding:12px 14px;flex:1;min-width:140px}
 .pf-sum-card .ml{font-size:11px;color:var(--tx-t);margin-bottom:4px}
 .pf-sum-card .mv{font-size:16px;font-weight:500;color:#0d9488}
+
+  /* 포트폴리오 연도별 배경색 */
+  .pf-yr-2024 td{background:rgba(59,130,246,0.04)}
+  .pf-yr-2025 td{background:rgba(124,58,237,0.04)}
+  .pf-yr-2026 td{background:rgba(13,148,136,0.04)}
+  .pf-yr-2027 td{background:rgba(234,88,12,0.04)}
+  .pf-yr-2028 td{background:rgba(219,39,119,0.04)}
+  .pf-yr-2029 td{background:rgba(5,150,105,0.04)}
+  .pf-yr-2030 td{background:rgba(100,116,139,0.04)}
+  .pf-yr-2031 td{background:rgba(202,138,4,0.04)}
+  .pf-yr-sep.pf-yr-2024 td{background:rgba(59,130,246,0.12);color:#1d4ed8}
+  .pf-yr-sep.pf-yr-2025 td{background:rgba(124,58,237,0.12);color:#6d28d9}
+  .pf-yr-sep.pf-yr-2026 td{background:rgba(13,148,136,0.12);color:#0d9488}
+  .pf-yr-sep.pf-yr-2027 td{background:rgba(234,88,12,0.12);color:#c2410c}
+  .pf-yr-sep.pf-yr-2028 td{background:rgba(219,39,119,0.12);color:#be185d}
+  .pf-yr-sep.pf-yr-2029 td{background:rgba(5,150,105,0.12);color:#047857}
+  .pf-yr-sep.pf-yr-2030 td{background:rgba(100,116,139,0.12);color:#475569}
+  .pf-yr-sep.pf-yr-2031 td{background:rgba(202,138,4,0.12);color:#a16207}
+  .pf-yr-2024 td.pf-td-sticky{background:rgba(59,130,246,0.04)}
+  .pf-yr-2025 td.pf-td-sticky{background:rgba(124,58,237,0.04)}
+  .pf-yr-2026 td.pf-td-sticky{background:rgba(13,148,136,0.04)}
+  .pf-yr-2027 td.pf-td-sticky{background:rgba(234,88,12,0.04)}
+  .pf-yr-2028 td.pf-td-sticky{background:rgba(219,39,119,0.04)}
+  .pf-yr-2029 td.pf-td-sticky{background:rgba(5,150,105,0.04)}
+  .pf-yr-2030 td.pf-td-sticky{background:rgba(100,116,139,0.04)}
+  .pf-yr-2031 td.pf-td-sticky{background:rgba(202,138,4,0.04)}
+  .pf-tbl tbody tr.pf-today-row td{background:rgba(13,148,136,0.12)!important}
+  .pf-tbl tbody tr.pf-today-row td.pf-td-sticky{background:rgba(13,148,136,0.12)!important;color:#0d9488;font-weight:700}
+
+
+  /* 포트폴리오 계좌별 카드 색상 */
+  .pf-acct-card{border-radius:var(--r-lg);padding:14px 16px;flex:1;min-width:150px}
+  .pf-acct-card .ml{font-size:11px;font-weight:500;margin-bottom:6px;opacity:0.85}
+  .pf-acct-card .mv{font-size:17px;font-weight:500}
+  .pf-acct-card .msub{font-size:10px;margin-top:3px;opacity:0.7}
+  .pf-ac-0{background:linear-gradient(135deg,#eff6ff,#dbeafe);border:0.5px solid #bfdbfe;color:#1d4ed8}
+  .pf-ac-1{background:linear-gradient(135deg,#f5f3ff,#ede9fe);border:0.5px solid #c4b5fd;color:#6d28d9}
+  .pf-ac-2{background:linear-gradient(135deg,#f0fdfa,#ccfbf1);border:0.5px solid #99f6e4;color:#0d9488}
+  .pf-ac-3{background:linear-gradient(135deg,#fff7ed,#fed7aa);border:0.5px solid #fdba74;color:#c2410c}
+  .pf-ac-4{background:linear-gradient(135deg,#fdf4ff,#f5d0fe);border:0.5px solid #e879f9;color:#a21caf}
+  .pf-ac-5{background:linear-gradient(135deg,#f0fdf4,#bbf7d0);border:0.5px solid #86efac;color:#15803d}
+  .pf-ac-6{background:linear-gradient(135deg,#fff1f2,#fecdd3);border:0.5px solid #fda4af;color:#be123c}
+  .pf-ac-7{background:linear-gradient(135deg,#fefce8,#fef08a);border:0.5px solid #fde047;color:#a16207}
+  @media(prefers-color-scheme:dark){
+    .pf-ac-0{background:linear-gradient(135deg,#1e3a5f,#1e3a8a);border-color:#1d4ed8;color:#93c5fd}
+    .pf-ac-1{background:linear-gradient(135deg,#2e1065,#3b0764);border-color:#7c3aed;color:#c4b5fd}
+    .pf-ac-2{background:linear-gradient(135deg,#0a2a26,#0f3a33);border-color:#0d9488;color:#5eead4}
+    .pf-ac-3{background:linear-gradient(135deg,#431407,#7c2d12);border-color:#c2410c;color:#fdba74}
+    .pf-ac-4{background:linear-gradient(135deg,#3b0764,#4a044e);border-color:#a21caf;color:#f0abfc}
+    .pf-ac-5{background:linear-gradient(135deg,#052e16,#064e3b);border-color:#15803d;color:#86efac}
+    .pf-ac-6{background:linear-gradient(135deg,#4c0519,#881337);border-color:#be123c;color:#fda4af}
+    .pf-ac-7{background:linear-gradient(135deg,#422006,#713f12);border-color:#a16207;color:#fde047}
+  }
+  [data-theme="dark"] .pf-ac-0{background:linear-gradient(135deg,#1e3a5f,#1e3a8a);border-color:#1d4ed8;color:#93c5fd}
+  [data-theme="dark"] .pf-ac-1{background:linear-gradient(135deg,#2e1065,#3b0764);border-color:#7c3aed;color:#c4b5fd}
+  [data-theme="dark"] .pf-ac-2{background:linear-gradient(135deg,#0a2a26,#0f3a33);border-color:#0d9488;color:#5eead4}
+  [data-theme="dark"] .pf-ac-3{background:linear-gradient(135deg,#431407,#7c2d12);border-color:#c2410c;color:#fdba74}
+  [data-theme="dark"] .pf-ac-4{background:linear-gradient(135deg,#3b0764,#4a044e);border-color:#a21caf;color:#f0abfc}
+  [data-theme="dark"] .pf-ac-5{background:linear-gradient(135deg,#052e16,#064e3b);border-color:#15803d;color:#86efac}
+  [data-theme="dark"] .pf-ac-6{background:linear-gradient(135deg,#4c0519,#881337);border-color:#be123c;color:#fda4af}
+  [data-theme="dark"] .pf-ac-7{background:linear-gradient(135deg,#422006,#713f12);border-color:#a16207;color:#fde047}
+  [data-theme="light"] .pf-ac-0{background:linear-gradient(135deg,#eff6ff,#dbeafe);border-color:#bfdbfe;color:#1d4ed8}
+  [data-theme="light"] .pf-ac-1{background:linear-gradient(135deg,#f5f3ff,#ede9fe);border-color:#c4b5fd;color:#6d28d9}
+  [data-theme="light"] .pf-ac-2{background:linear-gradient(135deg,#f0fdfa,#ccfbf1);border-color:#99f6e4;color:#0d9488}
+  [data-theme="light"] .pf-ac-3{background:linear-gradient(135deg,#fff7ed,#fed7aa);border-color:#fdba74;color:#c2410c}
+  [data-theme="light"] .pf-ac-4{background:linear-gradient(135deg,#fdf4ff,#f5d0fe);border-color:#e879f9;color:#a21caf}
+  [data-theme="light"] .pf-ac-5{background:linear-gradient(135deg,#f0fdf4,#bbf7d0);border-color:#86efac;color:#15803d}
+  [data-theme="light"] .pf-ac-6{background:linear-gradient(135deg,#fff1f2,#fecdd3);border-color:#fda4af;color:#be123c}
+  [data-theme="light"] .pf-ac-7{background:linear-gradient(135deg,#fefce8,#fef08a);border-color:#fde047;color:#a16207}
+
 </style>
 </head>
 <body>
@@ -441,6 +531,7 @@ h1{font-size:20px;font-weight:500;margin-bottom:4px}
 <div class="save-bar">
   <span id="saveStatus" style="font-size:12px;color:var(--tx-t)">자동저장 켜짐 💾</span>
   <div style="flex:1"></div>
+  <button id="themeToggle" onclick="toggleTheme()" class="save-btn" style="font-size:16px;padding:5px 12px">🌙</button>
   <button onclick="exportData()" class="save-btn">📤 백업 저장</button>
   <label class="save-label"><button style="padding:6px 14px;border:0.5px solid var(--bd-m);border-radius:20px;background:var(--bg-s);font-size:12px;font-weight:500;color:var(--tx-s);cursor:pointer;font-family:inherit" onclick="this.parentElement.querySelector('input').click()">📥 백업 불러오기</button><input type="file" accept=".json" style="display:none" onchange="importData(event)"></label>
 </div>
@@ -615,7 +706,8 @@ h1{font-size:20px;font-weight:500;margin-bottom:4px}
   <p class="tip">✎ 셀 클릭으로 월말 잔액 입력. 지출 가능 금액은 그 달 수입−지출+투자 자동 계산. 계좌명 클릭으로 수정.</p>
   <div class="pf-tbl-wrap">
   <div class="pf-tbl-head-wrap"><table class="pf-tbl" id="pfHeadTbl"><thead id="pfThead"></thead></table></div>
-  <div class="pf-tbl-body-wrap"><table class="pf-tbl" id="pfBodyTbl"><tbody id="pfTbody"></tbody><tfoot id="pfTfoot"></tfoot></table></div>
+  <div class="pf-tbl-body-wrap"><table class="pf-tbl" id="pfBodyTbl"><tbody id="pfTbody"></tbody></table></div>
+  <div class="pf-tbl-foot-wrap"><table class="pf-tbl" id="pfFootTbl"><tfoot id="pfTfoot"></tfoot></table></div>
 </div>
   <div class="stitle" style="margin-bottom:8px">새 계좌 추가</div>
   <div class="pf-asset-form">
@@ -1124,28 +1216,33 @@ function pfMonthAvail(y,m){
 function syncPfColWidths(){
   const headTbl=document.getElementById('pfHeadTbl');
   const bodyTbl=document.getElementById('pfBodyTbl');
+  const footTbl=document.getElementById('pfFootTbl');
   if(!headTbl||!bodyTbl)return;
   const bodyRow=bodyTbl.querySelector('tbody tr');
   if(!bodyRow)return;
   const bodyCells=bodyRow.querySelectorAll('td');
   const headCells=headTbl.querySelectorAll('thead th');
-  // 바디 셀 너비를 헤더에 적용
+  const footCells=footTbl?footTbl.querySelectorAll('tfoot td'):[];
+  // 바디 셀 너비를 헤더/푸터에 적용
   bodyCells.forEach((td,i)=>{
-    if(headCells[i]){
-      const w=td.getBoundingClientRect().width;
-      headCells[i].style.minWidth=w+'px';
-      headCells[i].style.width=w+'px';
-    }
+    const w=td.getBoundingClientRect().width;
+    if(headCells[i]){headCells[i].style.minWidth=w+'px';headCells[i].style.width=w+'px';}
+    if(footCells[i]){footCells[i].style.minWidth=w+'px';footCells[i].style.width=w+'px';}
   });
-  // 헤더 테이블과 바디 테이블 총 너비 맞추기
+  // 헤더/푸터 테이블 너비를 바디에 맞춤
   const bodyWidth=bodyTbl.scrollWidth;
   headTbl.style.width=bodyWidth+'px';
   headTbl.style.minWidth=bodyWidth+'px';
-  // 바디 스크롤 시 헤더도 같이 스크롤
+  if(footTbl){footTbl.style.width=bodyWidth+'px';footTbl.style.minWidth=bodyWidth+'px';}
+  // 바디 스크롤 시 헤더/푸터도 같이 스크롤
   const bodyWrap=document.querySelector('.pf-tbl-body-wrap');
   const headWrap=document.querySelector('.pf-tbl-head-wrap');
-  if(bodyWrap&&headWrap){
-    bodyWrap.onscroll=()=>{ headWrap.scrollLeft=bodyWrap.scrollLeft; };
+  const footWrap=document.querySelector('.pf-tbl-foot-wrap');
+  if(bodyWrap){
+    bodyWrap.onscroll=()=>{
+      if(headWrap)headWrap.scrollLeft=bodyWrap.scrollLeft;
+      if(footWrap)footWrap.scrollLeft=bodyWrap.scrollLeft;
+    };
   }
 }
 function renderPf(){
@@ -1155,13 +1252,44 @@ function renderPf(){
 
 function renderPfSummary(){
   const today=new Date();const ty=today.getFullYear();const tm=today.getMonth();
-  const latestTotal=PSTORE_ACCTS.reduce((a,ac)=>a+pfGetVal(ty,tm,ac.id),0);
-  const prevTotal=PSTORE_ACCTS.reduce((a,ac)=>a+pfGetVal(ty,tm>0?tm-1:11,ac.id),0);
-  const diff=latestTotal-prevTotal;
+  // 총 저축 금액: 전체 계좌 × 전체 연도·월 합산
+  let totalSavings=0;
+  PSTORE_ACCTS.forEach(ac=>{
+    YEARS.filter(y=>y>=2026).forEach(y=>MONTHS.forEach((_,m)=>{ totalSavings+=pfGetVal(y,m,ac.id); }));
+  });
+  // 이번달 저축 금액: 이번 달 각 계좌 합산
+  const thisMonthSav=PSTORE_ACCTS.reduce((a,ac)=>a+pfGetVal(ty,tm,ac.id),0);
+  // 계좌별 최신 잔액 (가장 최근 입력된 월 기준)
+  function pfLatestVal(acId){
+    let lastVal=0;
+    for(let yi=YEARS.length-1;yi>=0;yi--){
+      const y=YEARS[yi];
+      for(let m=11;m>=0;m--){
+        const v=pfGetVal(y,m,acId);
+        if(v>0){return v;}
+      }
+    }
+    return 0;
+  }
+  // 계좌별 최신 잔액 카드 (최대 8개, 각기 다른 색)
+  const dispAccts=PSTORE_ACCTS.slice(0,8);
+  const acctCards=dispAccts.map((ac,i)=>{
+    const v=pfLatestVal(ac.id);
+    const tag=PF_TYPE_LABEL[ac.type]||'';
+    return`<div class="pf-acct-card pf-ac-${i}">
+      <div class="ml">${ac.name}</div>
+      <div class="mv">${v?fmt(v):'—'}</div>
+      <div class="msub">${tag}</div>
+    </div>`;
+  }).join('');
+  const thisMonthSavTotal=PSTORE_ACCTS.reduce((a,ac)=>a+pfLatestVal(ac.id),0);
   document.getElementById('pfSummaryBar').innerHTML=`
-    <div class="pf-sum-card"><div class="ml">이번 달 총 자산</div><div class="mv">${latestTotal?fmt(latestTotal):'—'}</div></div>
-    <div class="pf-sum-card"><div class="ml">전월 대비</div><div class="mv" style="color:${diff>=0?'#0d9488':'var(--danger)'}">${latestTotal?((diff>=0?'+':'')+fmt(diff)):'—'}</div></div>
-    <div class="pf-sum-card"><div class="ml">계좌 수</div><div class="mv">${PSTORE_ACCTS.length}개</div></div>`;
+    <div class="pf-acct-card" style="background:linear-gradient(135deg,#f8fafc,#e2e8f0);border:0.5px solid #cbd5e1;color:#334155;min-width:150px;border-radius:var(--r-lg);padding:14px 16px;flex:1">
+      <div style="font-size:11px;font-weight:500;margin-bottom:6px;opacity:0.85">총 저축 금액</div>
+      <div style="font-size:20px;font-weight:500">${thisMonthSavTotal?fmt(thisMonthSavTotal):'—'}</div>
+      <div style="font-size:10px;margin-top:3px;opacity:0.7">${PSTORE_ACCTS.length}개 계좌</div>
+    </div>
+    ${acctCards}`;
 }
 
 function renderPfTable(){
@@ -1179,15 +1307,16 @@ function renderPfTable(){
   th+='<th class="pf-th-total">합계</th></tr>';
   thead.innerHTML=th;
 
-  /* tbody: 2024년 1월 ~ 2031년 12월 */
+  /* tbody: 2026년 1월 ~ 2031년 12월 (포트폴리오는 2026부터) */
   let rows='';
-  YEARS.forEach(y=>{
+  YEARS.filter(y=>y>=2026).forEach(y=>{
     /* 연도 구분선 */
     const cols=3+accts.length+1;
-    rows+=`<tr class="pf-yr-sep"><td class="pf-td-sticky" >${y}년</td>${'<td></td>'.repeat(cols-1)}</tr>`;
+    rows+=`<tr class="pf-yr-sep pf-yr-${y}"><td class="pf-td-sticky">${y}년</td>${'<td></td>'.repeat(cols-1)}</tr>`;
     MONTHS.forEach((mo,m)=>{
       const isToday=(y===ty&&m===tm);
-      const avail=pfMonthAvail(y,m);
+      const showAvail=(y>2026)||(y===2026&&m>=6);
+      const avail=showAvail?pfMonthAvail(y,m):0;
       const availIsNeg=avail<0;
       let cells='';
       let monthTotal=0;
@@ -1196,12 +1325,11 @@ function renderPfTable(){
         monthTotal+=v;
         cells+=`<td id="pfCell-${ac.id}-${y}-${m}"><span class="pf-cell-span" onclick="pfEditCell(${ac.id},${y},${m})">${v?fmtN(v):'—'}</span></td>`;
       });
-      const remain=avail-monthTotal;const remainNeg=remain<0;const hasAny=avail!==0||monthTotal>0;
-      const rowBg=isToday?'rgba(13,148,136,0.06)':'var(--bg-p)';
-      rows+=`<tr class="${isToday?'pf-today-row':''}">
-        <td class="pf-td-sticky" >${mo}</td>
-        <td class="pf-td-avail${availIsNeg?' neg':''}">${avail!==0?(avail>0?'+':'')+fmtN(avail):'—'}</td>
-        <td class="pf-td-avail${remainNeg?' neg':''}" style="color:${remainNeg?'var(--danger)':'#0369a1'}">${hasAny?(remain>=0?'+':'')+fmtN(remain):'—'}</td>
+      const remain=avail-monthTotal;const remainNeg=remain<0;const hasAny=showAvail&&(avail!==0||monthTotal>0);
+      rows+=`<tr class="${isToday?'pf-today-row':''} pf-yr-${y}">
+        <td class="pf-td-sticky">${mo}</td>
+        <td class="pf-td-avail${availIsNeg?' neg':''}">${showAvail&&avail!==0?(avail>0?'+':'')+fmtN(avail):'—'}</td>
+        <td class="pf-td-avail${remainNeg?' neg':''}" style="color:${remainNeg?'var(--danger)':'#0369a1'}">${showAvail&&monthTotal>0?(remain>=0?'+':'')+fmtN(remain):'—'}</td>
         ${cells}
         <td class="pf-td-total">${monthTotal?fmtN(monthTotal):'—'}</td>
       </tr>`;
@@ -1209,12 +1337,16 @@ function renderPfTable(){
   });
   tbody.innerHTML=rows;
 
-  /* tfoot: 최신월(올해 이번달) 기준 계좌별 잔액 */
-  let tf='<tr><td class="pf-td-sticky" >이번 달</td><td></td><td></td>';
+  /* tfoot: 계좌별 전체 입력값 합산 */
+  let tf='<tr><td class="pf-td-sticky">합계</td><td style="color:var(--tx-t);font-size:10px">전체기간</td><td></td>';
   let grand=0;
   accts.forEach(ac=>{
-    const v=pfGetVal(ty,tm,ac.id);grand+=v;
-    tf+=`<td style="color:#0d9488">${v?fmtN(v):'—'}</td>`;
+    let acTotal=0;
+    YEARS.filter(y=>y>=2026).forEach(y=>{
+      MONTHS.forEach((_,m)=>{ acTotal+=pfGetVal(y,m,ac.id); });
+    });
+    grand+=acTotal;
+    tf+=`<td style="color:#0d9488;font-weight:600">${acTotal?fmtN(acTotal):'—'}</td>`;
   });
   tf+=`<td style="color:#0d9488;font-weight:700">${grand?fmtN(grand):'—'}</td></tr>`;
   tfoot.innerHTML=tf;
@@ -1465,6 +1597,27 @@ function switchPerson(p){
   document.querySelector('.container').style.maxWidth=(p==='exp'||p==='pf')?'1400px':'1100px';
 }
 
+
+/* ════ 테마 토글 ════ */
+function getSystemTheme(){
+  return window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
+}
+function applyTheme(theme){
+  document.documentElement.setAttribute('data-theme',theme);
+  const btn=document.getElementById('themeToggle');
+  if(btn)btn.textContent=theme==='dark'?'☀️':'🌙';
+  localStorage.setItem('theme',theme);
+}
+function toggleTheme(){
+  const cur=document.documentElement.getAttribute('data-theme')||getSystemTheme();
+  applyTheme(cur==='dark'?'light':'dark');
+}
+// 초기 테마 적용
+(function(){
+  const saved=localStorage.getItem('theme');
+  const theme=saved||(getSystemTheme());
+  applyTheme(theme);
+})();
 /* ════ localStorage ════ */
 const LS_KEY='income_dashboard_v1';
 function saveToLS(){
